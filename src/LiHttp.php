@@ -145,7 +145,7 @@ class LiHttp
      * @return LiHttp
      */
     public function setCurlOpt($options) {
-        $this->curlOption = array_merge($this->curlOption, $options);
+        $this->curlOption = array_replace($this->curlOption, $options);
         return $this;
     }
 

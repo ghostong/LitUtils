@@ -49,11 +49,12 @@ class LiSelector
 
     private function setSql($alias, $field, $operator, $value) {
         if ($alias) {
+            // 为字段添加表别名，例如别名 u、字段 id 生成 `u`.`id`。
             $alias = $alias . "`.`";
         }
         if (is_array($value)) {
             $value = array_map("addslashes", $value);
-            $this->sqlData[] = "`" . $field . "` " . $operator . " (\"" . implode("\",\"", $value) . "\")";
+            $this->sqlData[] = "`" . $alias . $field . "` " . $operator . " (\"" . implode("\",\"", $value) . "\")";
         } else {
             if ("null" === $value) {
                 $this->sqlData[] = "`" . $alias . $field . "` " . $operator . " " . $value . "";
@@ -189,7 +190,7 @@ class LiSelector
     /**
      * 获取条件数组
      * @date 2021/8/31
-     * @param string $alias
+     * @param string $alias 表别名，不含点号；如 u 将字段 id 转为 u.id，空字符串表示不添加别名
      * @return array
      * @author litong
      */
@@ -207,11 +208,12 @@ class LiSelector
     /**
      * 获取SQL数组
      * @date 2021/8/31
-     * @param string $alias
+     * @param string $alias 表别名，不含点号或反引号；如 u 将字段 id 转为 `u`.`id`，空字符串表示不添加别名
      * @return array
      * @author litong
      */
     public function getSql($alias = '') {
+        $this->sqlData = [];
         foreach ($this->conditionData as $value) {
             $this->setSql($alias, $value[0], $value[1], $value[2]);
         }
@@ -221,7 +223,7 @@ class LiSelector
     /**
      * 获取所有where条件
      * @date 2023/6/7
-     * @param string $alias
+     * @param string $alias 表别名，用法同 getSql()，如 u 生成 `u`.`字段名`
      * @param string $logic
      * @return string
      * @author litong

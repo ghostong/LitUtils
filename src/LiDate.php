@@ -89,7 +89,11 @@ class LiDate
      * @since  1.0
      */
     public static function nextDay($dateTime, $format = 'Y-m-d H:i:s') {
-        return date($format, strtotime($dateTime) + 3600 * 24);
+        $timestamp = strtotime($dateTime);
+        if ($timestamp === false) {
+            return date($format, 3600 * 24);
+        }
+        return date($format, strtotime('+1 day', $timestamp));
     }
 
     /**
@@ -152,6 +156,9 @@ class LiDate
      * @since  1.0
      */
     public static function monthFirstDay($date = '', $format = 'Y-m-d') {
+        if ($date === '') {
+            $date = date('Y-m-d');
+        }
         return date($format, strtotime(date("Y-m-01", strtotime($date))));
     }
 
@@ -165,6 +172,9 @@ class LiDate
      * @since  1.0
      */
     public static function monthLastDay($date = '', $format = 'Y-m-d') {
+        if ($date === '') {
+            $date = date('Y-m-d');
+        }
         return date($format, strtotime(date("Y-m-t", strtotime($date))));
     }
 

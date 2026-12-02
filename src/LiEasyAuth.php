@@ -185,7 +185,7 @@ class LiEasyAuth
         if (file_put_contents($userFile, $dataStr)) {
             return true;
         } else {
-            return true;
+            return false;
         }
     }
 
