@@ -40,7 +40,13 @@ class LiArray
      */
     public static function arrayReplace($search, $replace, $array)
     {
-        if (empty($search) || empty($replace) || empty($array)) {
+        if ($search === '' || $search === null || $search === false || $search === [] || $array === []) {
+            return $array;
+        }
+        if ($replace === null || $replace === false || $replace === []) {
+            return $array;
+        }
+        if (empty($array) && $array !== '0' && $array !== 0) {
             return $array;
         }
         if (is_array($array)) {
@@ -49,7 +55,9 @@ class LiArray
             }
             return $array;
         } else {
-            return str_replace($search, $replace, $array);
+            $result = str_replace($search, $replace, $array);
+            // 未改变整数 0 的内容时，保留原有类型。
+            return $array === 0 && $result === '0' ? $array : $result;
         }
     }
 

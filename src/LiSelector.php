@@ -59,6 +59,8 @@ class LiSelector
             if ("null" === $value) {
                 $this->sqlData[] = "`" . $alias . $field . "` " . $operator . " " . $value . "";
             } else {
+                // 传入原始值，由此处统一转义，与 IN 条件保持一致。
+                $value = addslashes((string)$value);
                 $this->sqlData[] = "`" . $alias . $field . "` " . $operator . " \"" . $value . "\"";
             }
         }

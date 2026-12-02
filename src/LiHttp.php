@@ -206,10 +206,9 @@ class LiHttp
     public function send() {
         $ch = curl_init();
         $option = [];
-        if (substr($this->url, 0, 8) == 'https://') {
-            $option[CURLOPT_SSL_VERIFYPEER] = false;
-            $option[CURLOPT_SSL_VERIFYHOST] = 2;
-        }
+        // 同时保护 HTTP 重定向到 HTTPS 的请求；允许通过现有选项显式配置。
+        $option[CURLOPT_SSL_VERIFYPEER] = isset($this->curlOption[CURLOPT_SSL_VERIFYPEER]) ? $this->curlOption[CURLOPT_SSL_VERIFYPEER] : true;
+        $option[CURLOPT_SSL_VERIFYHOST] = isset($this->curlOption[CURLOPT_SSL_VERIFYHOST]) ? $this->curlOption[CURLOPT_SSL_VERIFYHOST] : 2;
         $option[CURLOPT_FOLLOWLOCATION] = true;
         $option[CURLOPT_MAXREDIRS] = 5;
         if (is_array($this->params) && empty($this->postFile)) {
@@ -280,10 +279,9 @@ class LiHttp
     public function download($quiet = false) {
         $ch = curl_init();
         $option[CURLOPT_URL] = $this->url;
-        if (substr($this->url, 0, 8) == 'https://') {
-            $option[CURLOPT_SSL_VERIFYPEER] = false;
-            $option[CURLOPT_SSL_VERIFYHOST] = 2;
-        }
+        // 与 send() 保持相同的证书验证默认值和配置方式。
+        $option[CURLOPT_SSL_VERIFYPEER] = isset($this->curlOption[CURLOPT_SSL_VERIFYPEER]) ? $this->curlOption[CURLOPT_SSL_VERIFYPEER] : true;
+        $option[CURLOPT_SSL_VERIFYHOST] = isset($this->curlOption[CURLOPT_SSL_VERIFYHOST]) ? $this->curlOption[CURLOPT_SSL_VERIFYHOST] : 2;
         $option[CURLOPT_HEADER] = 0;
         if ($this->header) {
             $option[CURLOPT_HTTPHEADER] = $this->header;

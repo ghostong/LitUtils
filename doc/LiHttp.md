@@ -1,5 +1,15 @@
 ### HTTP请求
 
+`send()` 和 `download()` 默认验证 HTTPS 证书及主机名，包括 HTTP 重定向到 HTTPS 的请求。
+自定义 CA 可通过现有方法配置：
+
+```php
+$http->setCurlOpt([CURLOPT_CAINFO => '/path/to/ca.pem']);
+```
+
+如需兼容原有不验证证书信任链的请求，可显式设置
+`$http->setCurlOpt([CURLOPT_SSL_VERIFYPEER => false]);`，主机名验证仍保留。
+
 ````php
 $http = new \Lit\Utils\LiHttp();
 ````
