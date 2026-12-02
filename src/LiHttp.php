@@ -309,8 +309,15 @@ class LiHttp
         $result = curl_exec($ch);
         $curlInfo = curl_getinfo($ch);
         if (curl_errno($ch) || $curlInfo['http_code'] != 200) {
-            $return = $this->setResult(curl_errno($ch), curl_error($ch), curl_getinfo($ch), "");
+            $errno = curl_errno($ch);
+            $msg = curl_error($ch);
+            if (!$errno) {
+                $errno = CURLE_HTTP_RETURNED_ERROR;
+                $msg = 'Unexpected HTTP status: ' . $curlInfo['http_code'];
+            }
+            $return = $this->setResult($errno, $msg, $curlInfo, "");
             curl_close($ch);
+            isset($fp) && is_resource($fp) && fclose($fp);
             @unlink($this->savePath);
             return $return;
         } else {

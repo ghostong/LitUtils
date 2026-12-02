@@ -98,7 +98,7 @@ class LiVersionFile
         self::isWritable($filePath);
         if (false !== file_put_contents(self::latestFileName($filePath), $content)) {
             if (!rename(self::latestFileName($filePath), $filePath)) {
-                throw new \Exception(sprintf('rename %s to %S fail !!', self::latestFileName($filePath), $filePath), self::RENAME_FAIL_CODE);
+                throw new \Exception(sprintf('rename %s to %s fail !!', self::latestFileName($filePath), $filePath), self::RENAME_FAIL_CODE);
             }
             return true;
         } else {

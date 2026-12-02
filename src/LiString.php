@@ -511,6 +511,9 @@ class LiString
         $urlQuery = array_merge($urlQuery, $params);
         $queryString = http_build_query($urlQuery);
         $scheme = isset($parsedUrl['scheme']) ? $parsedUrl['scheme'] . '://' : '';
+        if (!isset($parsedUrl['scheme']) && isset($parsedUrl['host'])) {
+            $scheme = '//';
+        }
         $host = isset($parsedUrl['host']) ? $parsedUrl['host'] : '';
         $port = isset($parsedUrl['port']) ? ':' . $parsedUrl['port'] : '';
         $path = isset($parsedUrl['path']) ? $parsedUrl['path'] : '';
@@ -543,7 +546,9 @@ class LiString
         if (mb_strlen(trim($tmpTxt)) > 0) {
             $texts[] = $tmpTxt;
         }
-        return array_values(array_filter(array_map("trim", $texts)));
+        return array_values(array_filter(array_map("trim", $texts), function ($text) {
+            return $text !== '';
+        }));
     }
 
     /**
